@@ -211,6 +211,42 @@ a { color: inherit; }
 
 .card .btn { width: 100%; }
 
+
+/* ---------- Carrossel dos modelos ---------- */
+.card-art { min-height: 300px; box-sizing: border-box; align-items: center; }
+.card-art.carousel { position: relative; padding: 0; display: block; }
+.track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; height: 300px; outline: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-model { display: flex; align-items: center; justify-content: center; }
+.slide-tag {
+  position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); font-size: 12px; font-weight: 600; color: var(--ink);
+}
+.car-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center;
+  cursor: pointer; box-shadow: 0 2px 10px rgba(31, 26, 23, .18); opacity: .9; transition: opacity .2s, transform .2s;
+}
+.card-art .car-nav svg { width: 20px; height: 20px; }
+.car-nav:hover { opacity: 1; }
+.car-nav.prev { left: 8px; } .car-nav.next { right: 8px; }
+.car-nav:focus-visible, .dot-btn:focus-visible, .track:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 2px; }
+.dot-btn {
+  width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer; display: grid; place-items: center;
+}
+.dot-btn::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .75);
+  box-shadow: 0 0 0 1px rgba(31, 26, 23, .25); transition: width .2s, background .2s;
+}
+.dot-btn.is-on::before { width: 20px; border-radius: 4px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+
 /* ---------- Como funciona ---------- */
 .steps-section { background: var(--white); }
 
@@ -456,8 +492,9 @@ a { color: inherit; }
         <div class="products">
           <!-- Caneca branca -->
           <article class="card">
-            <div class="card-art">
-              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca">
+            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
+              <div class="track" tabindex="0">
+                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 9: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca">
 <defs>
 <linearGradient id="mwb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
 <linearGradient id="mwi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8D3CE"/><stop offset="1" stop-color="#FAF8F6"/></linearGradient>
@@ -470,7 +507,11 @@ a { color: inherit; }
 <ellipse cx="92" cy="38" rx="52" ry="12" fill="#FFFFFF"/>
 <ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mwi)"/>
 <rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.65"/>
-</svg>
+</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 9"><img src="img/dioneia.webp" alt="Caneca branca com inicial floral e o nome Dioneia" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 9"><img src="img/caricatura-king.webp" alt="Caneca branca com caricatura de rei roqueiro" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 de 9"><img src="img/nome-eliane.webp" alt="Caneca branca floral com o nome Eliane" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 de 9"><img src="img/namorados.webp" alt="Caneca branca com foto do casal e calendário" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="6 de 9"><img src="img/aniversario.webp" alt="Caneca branca de feliz aniversário com foto" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="7 de 9"><img src="img/professora.webp" alt="Caneca branca para professora com foto" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="8 de 9"><img src="img/aparecida.webp" alt="Caneca branca de Nossa Senhora Aparecida" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="9 de 9"><img src="img/letras-natal.webp" alt="Canecas brancas de Natal com iniciais e nomes" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
+              </div>
+              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 3"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 4"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 5"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 6"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 7"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 8"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 9"></button></div>
             </div>
             <div class="card-body">
               <h3>Caneca branca</h3>
@@ -508,8 +549,9 @@ a { color: inherit; }
 
           <!-- Caneca preta -->
           <article class="card">
-            <div class="card-art">
-              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca preta">
+            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
+              <div class="track" tabindex="0">
+                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 2: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca preta">
 <defs>
 <linearGradient id="mbb" x1="0" x2="1"><stop offset="0" stop-color="#0E0C0B"/><stop offset=".22" stop-color="#3A3532"/><stop offset=".55" stop-color="#1E1B19"/><stop offset="1" stop-color="#080707"/></linearGradient>
 <linearGradient id="mbi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050404"/><stop offset="1" stop-color="#2A2624"/></linearGradient>
@@ -522,7 +564,11 @@ a { color: inherit; }
 <ellipse cx="92" cy="38" rx="52" ry="12" fill="#3A3532"/>
 <ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mbi)"/>
 <rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.18"/>
-</svg>
+</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 2"><img src="img/astronauta.webp" alt="Caneca preta com astronauta entre planetas" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
+              </div>
+              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button></div>
             </div>
             <div class="card-body">
               <h3>Caneca preta</h3>
@@ -534,8 +580,9 @@ a { color: inherit; }
 
           <!-- Xícara -->
           <article class="card">
-            <div class="card-art">
-              <svg viewBox="0 0 200 180" role="img" aria-label="Xícara com pires">
+            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
+              <div class="track" tabindex="0">
+                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 2: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Xícara com pires">
 <defs>
 <linearGradient id="cpb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
 <linearGradient id="cpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8D3CE"/><stop offset="1" stop-color="#FAF8F6"/></linearGradient>
@@ -550,7 +597,11 @@ a { color: inherit; }
 <ellipse cx="94" cy="66" rx="50" ry="11" fill="#FFFFFF"/>
 <ellipse cx="94" cy="67" rx="45.5" ry="8.5" fill="url(#cpi)"/>
 <path d="M58 78 C60 104 66 118 74 126" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-</svg>
+</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 2"><img src="img/professora-xicara.webp" alt="Xícara com frase para professora" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
+              </div>
+              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button></div>
             </div>
             <div class="card-body">
               <h3>Xícara</h3>
@@ -748,6 +799,34 @@ a { color: inherit; }
     });
     box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+
+    // Carrosséis dos modelos
+    document.querySelectorAll('.carousel').forEach(c => {
+      const track = c.querySelector('.track');
+      const dots = [...c.querySelectorAll('.dot-btn')];
+      const n = dots.length;
+      const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+      const go = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
+      c.querySelector('.prev').addEventListener('click', () => go(idx() - 1));
+      c.querySelector('.next').addEventListener('click', () => go(idx() + 1));
+      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      track.addEventListener('scroll', () => {
+        const i = idx();
+        dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
+      }, { passive: true });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+      });
+      // passa sozinho a cada 3,5 s; pausa quando a pessoa interage
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let paused = false;
+        ['pointerenter', 'touchstart', 'focusin'].forEach(ev => c.addEventListener(ev, () => paused = true, { passive: true }));
+        ['pointerleave', 'focusout'].forEach(ev => c.addEventListener(ev, () => paused = false));
+        setInterval(() => { if (!paused && !document.hidden) go(idx() + 1); }, 3500);
+      }
+    });
 
     // Filtro de categorias dos exemplos
     const chips = document.querySelectorAll('.chip');
