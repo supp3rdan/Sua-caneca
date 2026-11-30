@@ -377,6 +377,22 @@ a { color: inherit; }
   box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
 }
 
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -16px 0 36px; }
+.chip {
+  min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(31, 26, 23, .18);
+  background: #FFFFFF; color: var(--ink); font: 600 15px/1 'Outfit', sans-serif; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ex[hidden] { display: none; }
+.ex-model {
+  display: inline-block; margin-left: 4px; padding: 2px 10px; border-radius: 999px;
+  background: rgba(200, 85, 61, .12); color: var(--accent-dark); font-size: 13px; font-weight: 600;
+}
+
 @media (max-width: 900px) { .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 560px) {
   .ex-grid { grid-template-columns: 1fr; }
@@ -467,11 +483,11 @@ a { color: inherit; }
           <!-- Caneca com alça e interior colorida -->
           <article class="card">
             <div class="card-art">
-              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca com alça e interior coloridos">
+              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca com alça e interior roxos">
 <defs>
 <linearGradient id="mcb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
-<linearGradient id="mci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E3A26"/><stop offset="1" stop-color="#D9664D"/></linearGradient>
-<linearGradient id="mch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9664D"/><stop offset="1" stop-color="#9E3A26"/></linearGradient>
+<linearGradient id="mci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B2E8C"/><stop offset="1" stop-color="#8E5BC4"/></linearGradient>
+<linearGradient id="mch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E5BC4"/><stop offset="1" stop-color="#5B2E8C"/></linearGradient>
 <radialGradient id="mcs"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
 <ellipse cx="100" cy="160" rx="78" ry="12" fill="url(#mcs)"/>
@@ -484,7 +500,7 @@ a { color: inherit; }
             </div>
             <div class="card-body">
               <h3>Caneca com alça e interior colorida</h3>
-              <p>Branca por fora, com alça e parte de dentro coloridas.</p>
+              <p>Branca por fora, com alça e parte de dentro roxas.</p>
               <div class="price">R$ 40<small>,00</small></div>
               <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20a%20Caneca%20com%20al%C3%A7a%20e%20interior%20colorida%20(R%24%2040)." target="_blank" rel="noopener">Quero esta</a>
             </div>
@@ -553,64 +569,113 @@ a { color: inherit; }
         <p class="eyebrow center">Inspire-se</p>
         <h2 class="section-title">Ideias que viram presente</h2>
         <p class="section-sub">Alguns exemplos de canecas personalizadas. Escolha um estilo e a gente adapta com o seu nome, foto ou frase.</p>
+        <div class="chips" role="group" aria-label="Filtrar exemplos por categoria">
+          <button class="chip is-on" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-filter="nome" aria-pressed="false">Nome e inicial</button>
+          <button class="chip" type="button" data-filter="datas" aria-pressed="false">Datas especiais</button>
+          <button class="chip" type="button" data-filter="professores" aria-pressed="false">Professores</button>
+          <button class="chip" type="button" data-filter="caricatura" aria-pressed="false">Caricatura</button>
+          <button class="chip" type="button" data-filter="tematicas" aria-pressed="false">Temáticas</button>
+          <button class="chip" type="button" data-filter="religiosa" aria-pressed="false">Religiosa</button>
+        </div>
         <div class="ex-grid">
-          <figure class="ex">
-            <button class="ex-photo" type="button" data-full="img/aniversario.webp" data-alt="Foto e mensagem de feliz aniversário" aria-label="Ampliar foto: Foto e mensagem de feliz aniversário">
-              <img src="img/aniversario.webp" alt="Foto e mensagem de feliz aniversário" loading="lazy" width="1092" height="1180">
-              <span class="ex-tag">Aniversário</span>
-            </button>
-            <figcaption>
-              <p>Para a amiga, com foto e recado especial.</p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Anivers%C3%A1rio%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex">
-            <button class="ex-photo" type="button" data-full="img/namorados.webp" data-alt="Foto do casal e calendário da data especial" aria-label="Ampliar foto: Foto do casal e calendário da data especial">
-              <img src="img/namorados.webp" alt="Foto do casal e calendário da data especial" loading="lazy" width="1092" height="1180">
-              <span class="ex-tag">Namorados</span>
-            </button>
-            <figcaption>
-              <p>A foto do casal e o calendário com a data marcada.</p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Namorados%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex">
-            <button class="ex-photo" type="button" data-full="img/nome-eliane.webp" data-alt="Caneca floral com nome e inicial" aria-label="Ampliar foto: Caneca floral com nome e inicial">
-              <img src="img/nome-eliane.webp" alt="Caneca floral com nome e inicial" loading="lazy" width="1092" height="1180">
+          <figure class="ex" data-cat="nome">
+            <button class="ex-photo" type="button" data-full="img/dioneia.webp" data-alt="Caneca branca rosa com a inicial D floral e o nome Dioneia" aria-label="Ampliar foto: Caneca branca rosa com a inicial D floral e o nome Dioneia">
+              <img src="img/dioneia.webp" alt="Caneca branca rosa com a inicial D floral e o nome Dioneia" loading="lazy" width="1000" height="1100">
               <span class="ex-tag">Nome</span>
             </button>
             <figcaption>
-              <p>Nome com inicial em aquarela e flores delicadas.</p>
+              <p>Inicial floral com o nome, em fundo rosa. <span class="ex-model">Caneca branca</span></p>
               <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Nome%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
             </figcaption>
           </figure>
-          <figure class="ex">
-            <button class="ex-photo" type="button" data-full="img/professora.webp" data-alt="Caneca para professora com foto e mensagem" aria-label="Ampliar foto: Caneca para professora com foto e mensagem">
-              <img src="img/professora.webp" alt="Caneca para professora com foto e mensagem" loading="lazy" width="1092" height="1180">
+          <figure class="ex" data-cat="nome">
+            <button class="ex-photo" type="button" data-full="img/nome-eliane.webp" data-alt="Caneca floral com nome e inicial" aria-label="Ampliar foto: Caneca floral com nome e inicial">
+              <img src="img/nome-eliane.webp" alt="Caneca floral com nome e inicial" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Nome</span>
+            </button>
+            <figcaption>
+              <p>Nome com inicial em aquarela e flores delicadas. </p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Nome%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="datas">
+            <button class="ex-photo" type="button" data-full="img/aniversario.webp" data-alt="Foto e mensagem de feliz aniversário" aria-label="Ampliar foto: Foto e mensagem de feliz aniversário">
+              <img src="img/aniversario.webp" alt="Foto e mensagem de feliz aniversário" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Aniversário</span>
+            </button>
+            <figcaption>
+              <p>Para a amiga, com foto e recado especial. </p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Anivers%C3%A1rio%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="datas">
+            <button class="ex-photo" type="button" data-full="img/namorados.webp" data-alt="Foto do casal e calendário da data especial" aria-label="Ampliar foto: Foto do casal e calendário da data especial">
+              <img src="img/namorados.webp" alt="Foto do casal e calendário da data especial" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Namorados</span>
+            </button>
+            <figcaption>
+              <p>A foto do casal e o calendário com a data marcada. </p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Namorados%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="datas">
+            <button class="ex-photo" type="button" data-full="img/letras-natal.webp" data-alt="Canecas com iniciais e nomes para o Natal" aria-label="Ampliar foto: Canecas com iniciais e nomes para o Natal">
+              <img src="img/letras-natal.webp" alt="Canecas com iniciais e nomes para o Natal" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Natal</span>
+            </button>
+            <figcaption>
+              <p>Iniciais e nomes para lembrancinhas em quantidade. </p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Natal%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="professores">
+            <button class="ex-photo" type="button" data-full="img/professora-xicara.webp" data-alt="Xícara com a frase ser professora é muito mais que ensinar" aria-label="Ampliar foto: Xícara com a frase ser professora é muito mais que ensinar">
+              <img src="img/professora-xicara.webp" alt="Xícara com a frase ser professora é muito mais que ensinar" loading="lazy" width="1000" height="1100">
               <span class="ex-tag">Professores</span>
             </button>
             <figcaption>
-              <p>Homenagem com foto e mensagem para a melhor prof.</p>
+              <p>Frase carinhosa para a professora, na xícara. <span class="ex-model">Xícara</span></p>
               <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Professores%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
             </figcaption>
           </figure>
-          <figure class="ex">
-            <button class="ex-photo" type="button" data-full="img/letras-natal.webp" data-alt="Canecas com iniciais e nomes para o Natal" aria-label="Ampliar foto: Canecas com iniciais e nomes para o Natal">
-              <img src="img/letras-natal.webp" alt="Canecas com iniciais e nomes para o Natal" loading="lazy" width="1092" height="1180">
-              <span class="ex-tag">Natal e eventos</span>
+          <figure class="ex" data-cat="professores">
+            <button class="ex-photo" type="button" data-full="img/professora.webp" data-alt="Caneca para professora com foto e mensagem" aria-label="Ampliar foto: Caneca para professora com foto e mensagem">
+              <img src="img/professora.webp" alt="Caneca para professora com foto e mensagem" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Professores</span>
             </button>
             <figcaption>
-              <p>Iniciais e nomes para lembrancinhas em quantidade.</p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Natal%20e%20eventos%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+              <p>Homenagem com foto e mensagem para a melhor prof. </p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Professores%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
             </figcaption>
           </figure>
-          <figure class="ex">
+          <figure class="ex" data-cat="caricatura">
+            <button class="ex-photo" type="button" data-full="img/caricatura-king.webp" data-alt="Caneca com caricatura de cliente como rei com guitarra" aria-label="Ampliar foto: Caneca com caricatura de cliente como rei com guitarra">
+              <img src="img/caricatura-king.webp" alt="Caneca com caricatura de cliente como rei com guitarra" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Caricatura</span>
+            </button>
+            <figcaption>
+              <p>O cliente virou rei roqueiro: caricatura a partir da foto. <span class="ex-model">Caneca branca</span></p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Caricatura%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="tematicas">
+            <button class="ex-photo" type="button" data-full="img/astronauta.webp" data-alt="Caneca preta com astronauta meditando entre planetas" aria-label="Ampliar foto: Caneca preta com astronauta meditando entre planetas">
+              <img src="img/astronauta.webp" alt="Caneca preta com astronauta meditando entre planetas" loading="lazy" width="1000" height="1100">
+              <span class="ex-tag">Temática</span>
+            </button>
+            <figcaption>
+              <p>Astronauta meditando entre os planetas. <span class="ex-model">Caneca preta</span></p>
+              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Tem%C3%A1tica%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
+            </figcaption>
+          </figure>
+          <figure class="ex" data-cat="religiosa">
             <button class="ex-photo" type="button" data-full="img/aparecida.webp" data-alt="Caneca de Nossa Senhora Aparecida em aquarela azul" aria-label="Ampliar foto: Caneca de Nossa Senhora Aparecida em aquarela azul">
-              <img src="img/aparecida.webp" alt="Caneca de Nossa Senhora Aparecida em aquarela azul" loading="lazy" width="1092" height="1180">
+              <img src="img/aparecida.webp" alt="Caneca de Nossa Senhora Aparecida em aquarela azul" loading="lazy" width="1000" height="1100">
               <span class="ex-tag">Religiosa</span>
             </button>
             <figcaption>
-              <p>Nossa Senhora Aparecida em aquarela azul.</p>
+              <p>Nossa Senhora Aparecida em aquarela azul. </p>
               <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Religiosa%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
             </figcaption>
           </figure>
@@ -683,6 +748,14 @@ a { color: inherit; }
     });
     box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+    // Filtro de categorias dos exemplos
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+      document.querySelectorAll('.ex').forEach(ex => { ex.hidden = f !== 'todos' && ex.dataset.cat !== f; });
+    }));
   </script>
 </body>
 </html>
