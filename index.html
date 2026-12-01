@@ -1,840 +1,242 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sua Caneca · Canecas personalizadas</title>
-  <meta name="description" content="Canecas e xícaras personalizadas com o seu nome, foto ou frase. Peça pelo WhatsApp.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-/* Sua Caneca — identidade visual */
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sua Caneca: canecas e xícaras personalizadas com nome, foto ou frase</title>
+<meta name="description" content="Caneca branca com a sua arte por R$ 35. Branca, roxa e xícara a pronta entrega; você aprova a arte antes da impressão e pede pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sua Caneca: canecas e xícaras personalizadas com nome, foto ou frase">
+<meta property="og:description" content="Caneca branca com a sua arte por R$ 35, pedido pelo WhatsApp.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe9">
+<!-- <link rel="canonical" href="https://[o domínio da Sua Caneca]/"> : quando houver domínio próprio -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Source Serif 4 e Libre Franklin (SIL Open Font License 1.1), servidas pelo próprio site */
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900; src: url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-display: swap; font-weight: 200 900; src: url(fonts/source-serif-4-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/libre-franklin-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/libre-franklin-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
 :root {
-  --ink: #1F1A17;
-  --bg: #F4EFE9;
-  --accent: #C8553D;
-  --accent-dark: #A8432E;
-  --gray: #6B625C;
-  --white: #FFFFFF;
-  --radius: 16px;
-  --max: 1120px;
+  --p-bg: #f4efe9; --p-surface: #e8e3dd; --p-ink: #1f1a17; --p-muted: #67625e;
+  --p-accent: #b04a33; --p-accent-ink: #f4efe9; --p-action: #b04a33; --p-action-ink: #f4efe9;
+  --p-inv-bg: #1f1a17; --p-inv-surface: #2b2623; --p-inv-ink: #f4efe9; --p-inv-muted: #9b9691;
+  --p-inv-accent: #b04a33; --p-inv-accent-ink: #f4efe9; --p-inv-action: #b04a33; --p-inv-action-ink: #f4efe9;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: 'Outfit', system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.5;
-}
-
-img, svg { display: block; max-width: 100%; }
-
-a { color: inherit; }
-
-.container {
-  width: min(100% - 48px, var(--max));
-  margin-inline: auto;
-}
-
-/* ---------- Cabeçalho ---------- */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid rgba(31, 26, 23, .08);
-}
-
-.header .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 14px;
-}
-
-.logo svg { height: 56px; width: auto; }
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 16px;
-}
-
-.nav a { text-decoration: none; }
-.nav a:hover { color: var(--accent); }
-
-/* ---------- Botões ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  font: 600 16px/1 'Outfit', sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
-}
-
-.btn-primary { background: var(--ink); color: var(--bg); }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
-
-.btn-outline { background: transparent; color: var(--ink); }
-.btn-outline:hover { background: var(--ink); color: var(--bg); }
-
-/* ---------- Destaque ---------- */
-.hero { padding-block: 88px 72px; }
-
-.hero .container {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 48px;
-}
-
-.eyebrow {
-  margin: 0 0 16px;
-  font-size: 14px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent-dark);
-  font-weight: 600;
-}
-
-.hero h1 {
-  margin: 0 0 20px;
-  font-size: clamp(40px, 6vw, 68px);
-  line-height: 1.05;
-  letter-spacing: -2px;
-  font-weight: 600;
-}
-
-.hero h1 em { font-style: normal; color: var(--accent); }
-
-.hero p {
-  margin: 0 0 32px;
-  max-width: 480px;
-  font-size: 19px;
-  color: var(--gray);
-}
-
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.hero-art {
-  background: var(--white);
-  border-radius: 32px;
-  padding: 40px;
-  display: flex;
-  justify-content: center;
-}
-
-.hero-art svg { width: 100%; max-width: 420px; height: auto; }
-
-/* ---------- Seções ---------- */
-.section { padding-block: 80px; }
-
-.section-title {
-  margin: 0 0 12px;
-  font-size: clamp(30px, 4vw, 44px);
-  letter-spacing: -1px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.section-sub {
-  margin: 0 auto 48px;
-  max-width: 560px;
-  text-align: center;
-  color: var(--gray);
-  font-size: 18px;
-}
-
-/* ---------- Produtos ---------- */
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px;
-}
-
-.card {
-  background: var(--white);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(31, 26, 23, .10);
-}
-
-.card-art {
-  background: radial-gradient(circle at 50% 40%, #FFFFFF, #ECE7E2);
-  padding: 28px;
-  display: flex;
-  justify-content: center;
-}
-
-.card-art svg { width: 200px; height: 180px; }
-
-.card-body {
-  padding: 20px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex-grow: 1;
-}
-
-.card h3 { margin: 0; font-size: 20px; font-weight: 600; }
-
-.card p { margin: 0; color: var(--gray); font-size: 15px; flex-grow: 1; }
-
-.price {
-  margin: 8px 0 12px;
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -.5px;
-}
-
-.price small { font-size: 16px; font-weight: 400; color: var(--gray); }
-
-.card .btn { width: 100%; }
-
-
-/* ---------- Carrossel dos modelos ---------- */
-.card-art { min-height: 300px; box-sizing: border-box; align-items: center; }
-.card-art.carousel { position: relative; padding: 0; display: block; }
-.track {
-  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  scrollbar-width: none; height: 300px; outline: none;
-}
-.track::-webkit-scrollbar { display: none; }
-.slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; height: 100%; }
-.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slide-model { display: flex; align-items: center; justify-content: center; }
-.slide-tag {
-  position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, .94); font-size: 12px; font-weight: 600; color: var(--ink);
-}
-.car-nav {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
-  border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center;
-  cursor: pointer; box-shadow: 0 2px 10px rgba(31, 26, 23, .18); opacity: .9; transition: opacity .2s, transform .2s;
-}
-.card-art .car-nav svg { width: 20px; height: 20px; }
-.car-nav:hover { opacity: 1; }
-.car-nav.prev { left: 8px; } .car-nav.next { right: 8px; }
-.car-nav:focus-visible, .dot-btn:focus-visible, .track:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 2px; }
-.dot-btn {
-  width: 22px; height: 22px; border: 0; background: transparent; padding: 0; cursor: pointer; display: grid; place-items: center;
-}
-.dot-btn::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .75);
-  box-shadow: 0 0 0 1px rgba(31, 26, 23, .25); transition: width .2s, background .2s;
-}
-.dot-btn.is-on::before { width: 20px; border-radius: 4px; background: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
-
-/* ---------- Como funciona ---------- */
-.steps-section { background: var(--white); }
-
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 32px;
-  counter-reset: step;
-}
-
-.steps li { counter-increment: step; text-align: center; }
-
-.steps li::before {
-  content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--white);
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.steps h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
-.steps p { margin: 0; color: var(--gray); }
-
-/* ---------- Chamada final ---------- */
-.cta {
-  background: var(--ink);
-  color: var(--bg);
-  text-align: center;
-}
-
-.cta h2 {
-  margin: 0 0 12px;
-  font-size: clamp(30px, 4vw, 44px);
-  letter-spacing: -1px;
-  font-weight: 600;
-}
-
-.cta p { margin: 0 0 32px; color: #D8D0C8; font-size: 18px; }
-
-.cta .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--white); }
-.cta .btn-primary:hover { background: var(--bg); border-color: var(--bg); color: var(--ink); }
-
-/* ---------- Rodapé ---------- */
-.footer {
-  background: var(--ink);
-  color: #D8D0C8;
-  border-top: 1px solid rgba(244, 239, 233, .12);
-  padding-block: 32px;
-  font-size: 14px;
-}
-
-.footer .container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.footer .logo svg { height: 44px; }
-
-/* ---------- Celular ---------- */
-@media (max-width: 800px) {
-  .hero { padding-block: 48px; }
-  .hero .container { grid-template-columns: 1fr; }
-  .hero-art { order: -1; padding: 24px; }
-  .nav a:not(.btn) { display: none; }
-  .logo svg { height: 44px; }
-  .section { padding-block: 56px; }
-}
-
-/* ---------- Exemplos ---------- */
-.eyebrow.center { text-align: center; }
-
-.ex-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.ex { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-
-.ex-photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  cursor: zoom-in;
-  background: #E9E3DD;
-  aspect-ratio: 4 / 4.4;
-  box-shadow: 0 1px 2px rgba(31, 26, 23, .06), 0 10px 30px rgba(31, 26, 23, .08);
-}
-
-.ex-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s ease;
-}
-
-.ex-photo:hover img, .ex-photo:focus-visible img { transform: scale(1.05); }
-.ex-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-.ex-tag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .92);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .3px;
-}
-
-.ex figcaption { display: flex; flex-direction: column; gap: 4px; padding-inline: 4px; }
-.ex figcaption p { margin: 0; color: var(--gray); font-size: 15px; }
-.ex figcaption a {
-  color: var(--accent-dark);
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  padding-block: 6px;
-}
-.ex figcaption a:hover { text-decoration: underline; }
-
-.lightbox {
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  max-width: min(92vw, 720px);
-  max-height: 92vh;
-  background: transparent;
-  overflow: visible;
-}
-.lightbox::backdrop { background: rgba(31, 26, 23, .82); }
-.lightbox img { display: block; max-width: 100%; max-height: 88vh; border-radius: 20px; }
-.lightbox-close {
-  position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  background: var(--bg);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
-}
-
-
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -16px 0 36px; }
-.chip {
-  min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(31, 26, 23, .18);
-  background: #FFFFFF; color: var(--ink); font: 600 15px/1 'Outfit', sans-serif; cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.chip:hover { border-color: var(--ink); }
-.chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.ex[hidden] { display: none; }
-.ex-model {
-  display: inline-block; margin-left: 4px; padding: 2px 10px; border-radius: 999px;
-  background: rgba(200, 85, 61, .12); color: var(--accent-dark); font-size: 13px; font-weight: 600;
-}
-
-@media (max-width: 900px) { .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
-@media (max-width: 560px) {
-  .ex-grid { grid-template-columns: 1fr; }
-  .lightbox-close { top: 8px; right: 8px; }
-}
-  </style>
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- page CSS: only inside visuals -->
+<style>
+  .nav__logo img { height: 44px; width: auto; display: block; }
+  .footer .nav__logo img { height: 64px; }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .models__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(600px, var(--ly-fit, 600px)); background: var(--surface); }
+  .models__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .faq__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 1 / 1; margin-top: var(--s-7); background: var(--surface); }
+  .faq__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #trabalhos .grid > .frame { grid-column: span 6; --ratio: 75%; }
+    #trabalhos .grid > .frame:first-child { grid-column: span 12; --ratio: 50%; }
+    #duvidas, #modelos { --h: 2; }
+  }
+  @media (max-width: 639px) { #trabalhos, #como-funciona, #duvidas { --hm: 2; } }
+  @media (max-width: 1023px) { .models__photo { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
+</style>
 </head>
 <body>
+<!-- type: service (canecas personalizadas por encomenda; o cliente contrata a arte e recebe a peça)
+     deal: hero split, nav nav-mega, close close-photo, footer footer-dark, rhythm dark-band, buttons block,
+           mark: o logo da própria Sua Caneca; palette: as cores do cliente (start.mjs brand); type source-serif (work-sans, a primeira, falhou hero-lines)
+     moments: pinned-chapters em #como-funciona -->
 
-  <!-- Cabeçalho -->
-  <header class="header">
-    <div class="container">
-      <a href="#" class="logo" aria-label="Sua Caneca, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="176.0 92.5 248.0 185.6" aria-hidden="true" focusable="false"><path d="M237.63 191.62Q233.36 191.62 229.26 190.48Q225.15 189.33 221.72 187.30Q218.28 185.28 215.79 182.36L223.90 174.15Q226.50 177.06 229.93 178.52Q233.36 179.97 237.52 179.97Q240.85 179.97 242.57 179.04Q244.28 178.10 244.28 176.23Q244.28 174.15 242.46 173.00Q240.64 171.86 237.73 171.08Q234.82 170.30 231.65 169.31Q228.48 168.32 225.56 166.71Q222.65 165.10 220.83 162.24Q219.01 159.38 219.01 154.80Q219.01 150.02 221.35 146.48Q223.69 142.95 228.06 140.97Q232.43 139.00 238.36 139.00Q244.60 139.00 249.64 141.18Q254.68 143.36 258.01 147.73L249.8 155.95Q247.51 153.14 244.65 151.89Q241.79 150.64 238.46 150.64Q235.44 150.64 233.83 151.58Q232.22 152.52 232.22 154.18Q232.22 156.05 234.04 157.09Q235.86 158.13 238.77 158.91Q241.68 159.69 244.86 160.68Q248.03 161.67 250.89 163.44Q253.75 165.20 255.57 168.12Q257.39 171.03 257.39 175.60Q257.39 182.99 252.08 187.30Q246.78 191.62 237.63 191.62Z" fill="#1F1A17"/><g transform="translate(264.51,144.00)" fill="none"><path d="M18 -4 c-5 -6 5 -10 0 -17" stroke="#C8553D" stroke-width="4.5" stroke-linecap="round"/><path d="M31 -4 c-5 -6 5 -10 0 -17" stroke="#C8553D" stroke-width="4.5" stroke-linecap="round"/><path d="M7 6 V36 a17 17 0 0 0 34 0 V6" stroke="#1F1A17" stroke-width="11"/><path d="M46 16 h5 a10 10 0 0 1 0 20 h-5" stroke="#1F1A17" stroke-width="7"/></g><path d="M354.55 191.52Q347.68 191.52 342.17 188.08Q336.66 184.65 333.54 178.72Q330.42 172.8 330.42 165.41Q330.42 157.92 333.54 152.0Q336.66 146.07 342.17 142.64Q347.68 139.20 354.55 139.20Q359.96 139.20 364.22 141.39Q367.03 142.84 369.11 145.03V140.24H382.63V190.48H369.11V185.59Q367.03 187.77 364.22 189.23Q359.96 191.52 354.55 191.52ZM357.04 178.93Q362.76 178.93 366.30 175.14Q369.84 171.34 369.84 165.31Q369.84 161.36 368.22 158.29Q366.61 155.22 363.75 153.50Q360.89 151.79 357.04 151.79Q353.30 151.79 350.44 153.50Q347.58 155.22 345.97 158.29Q344.36 161.36 344.36 165.31Q344.36 169.36 345.97 172.43Q347.58 175.50 350.44 177.22Q353.30 178.93 357.04 178.93Z" fill="#1F1A17"/><path d="M215.89 250.4Q213.64 250.4 211.72 249.57Q209.8 248.75 208.37 247.28Q206.95 245.81 206.17 243.86Q205.39 241.91 205.39 239.69Q205.39 237.44 206.17 235.49Q206.95 233.54 208.37 232.08Q209.8 230.63 211.70 229.80Q213.61 228.98 215.86 228.98Q218.32 228.98 220.18 229.82Q222.04 230.66 223.48 232.1L221.53 234.04Q220.54 232.94 219.11 232.31Q217.69 231.68 215.86 231.68Q214.21 231.68 212.83 232.26Q211.45 232.85 210.43 233.93Q209.41 235.01 208.85 236.48Q208.3 237.95 208.3 239.69Q208.3 241.43 208.85 242.9Q209.41 244.37 210.43 245.45Q211.45 246.53 212.83 247.11Q214.21 247.7 215.86 247.7Q217.81 247.7 219.25 247.05Q220.69 246.41 221.68 245.29L223.63 247.22Q222.19 248.72 220.25 249.56Q218.32 250.4 215.89 250.4Z" fill="#1F1A17"/><path d="M239.55 250.1 248.07 229.28H250.11L258.6 250.1H255.54L253.68 245.39H244.44L242.55 250.1ZM252.69 242.93 249.06 233.81 245.43 242.93Z" fill="#1F1A17"/><path d="M275.96 250.1V229.28H277.94L289.52 244.67V229.28H292.34V250.1H290.36L278.78 234.62V250.1Z" fill="#1F1A17"/><path d="M311.26 250.1V229.28H324.97V231.85H314.08V238.22H324.13V240.68H314.08V247.51H325.12V250.1Z" fill="#1F1A17"/><path d="M352.41 250.4Q350.16 250.4 348.24 249.57Q346.32 248.75 344.89 247.28Q343.47 245.81 342.69 243.86Q341.91 241.91 341.91 239.69Q341.91 237.44 342.69 235.49Q343.47 233.54 344.89 232.08Q346.32 230.63 348.22 229.80Q350.13 228.98 352.38 228.98Q354.84 228.98 356.7 229.82Q358.56 230.66 360.0 232.1L358.05 234.04Q357.06 232.94 355.63 232.31Q354.21 231.68 352.38 231.68Q350.73 231.68 349.35 232.26Q347.97 232.85 346.95 233.93Q345.93 235.01 345.37 236.48Q344.82 237.95 344.82 239.69Q344.82 241.43 345.37 242.9Q345.93 244.37 346.95 245.45Q347.97 246.53 349.35 247.11Q350.73 247.7 352.38 247.7Q354.33 247.7 355.77 247.05Q357.21 246.41 358.2 245.29L360.15 247.22Q358.71 248.72 356.77 249.56Q354.84 250.4 352.41 250.4Z" fill="#1F1A17"/><path d="M376.07 250.1 384.59 229.28H386.63L395.12 250.1H392.06L390.2 245.39H380.96L379.07 250.1ZM389.21 242.93 385.58 233.81 381.95 242.93Z" fill="#1F1A17"/></svg></a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#produtos">Produtos</a>
-        <a href="#exemplos">Exemplos</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#pedido" class="btn btn-primary">Fazer pedido</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Destaque -->
-    <section class="hero">
-      <div class="container">
-        <div>
-          <p class="eyebrow">Canecas personalizadas</p>
-          <h1>O seu café merece uma caneca <em>só sua</em>.</h1>
-          <p>Coloque um nome, uma foto ou aquela frase que é a sua cara. Perfeita para presentear ou para começar o dia do seu jeito.</p>
-          <div class="hero-actions">
-            <a href="#produtos" class="btn btn-primary">Ver canecas</a>
-            <a href="#como-funciona" class="btn btn-outline">Como funciona</a>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><img src="img/logo.svg" alt="Sua Caneca" width="59" height="44"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#modelos">Modelos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Canecas</p>
+              <a href="#modelos">Modelos e preços<span>Branca, roxa, preta e xícara</span></a>
+              <a href="#trabalhos">Trabalhos<span>Canecas feitas para clientes</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Pedido</p>
+              <a href="#como-funciona">Como funciona<span>Arte aprovada antes da impressão</span></a>
+              <a href="#duvidas">Dúvidas<span>Prazos, entrega e retirada</span></a>
+            </div>
           </div>
         </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 200 180" role="img" aria-label="Caneca personalizada com a frase seu nome aqui">
-<defs>
-<linearGradient id="mhb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
-<linearGradient id="mhi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E3A26"/><stop offset="1" stop-color="#D9664D"/></linearGradient>
-<linearGradient id="mhh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9664D"/><stop offset="1" stop-color="#9E3A26"/></linearGradient>
-<radialGradient id="mhs"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="100" cy="160" rx="78" ry="12" fill="url(#mhs)"/>
-<path d="M146 62 C190 58 192 132 146 128" fill="none" stroke="url(#mhh)" stroke-width="15" stroke-linecap="round"/>
-<path d="M40 38 L40 148 A52 12 0 0 0 144 148 L144 38 Z" fill="url(#mhb)"/>
-<ellipse cx="92" cy="38" rx="52" ry="12" fill="#FFFFFF"/>
-<ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mhi)"/>
-<rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.65"/>
-<text x="92" y="98" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="600" fill="#1F1A17">seu nome</text><text x="92" y="117" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="600" fill="#C8553D">aqui</text></svg>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#trabalhos">Trabalhos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#como-funciona">Pedido</a></div>
+      <div class="nav__item"><a class="nav__link" href="#duvidas">Dúvidas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/559281621225?text=Ol%C3%A1%2C%20quero%20pedir%20uma%20caneca%20personalizada.">Pedir pelo WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Caneca preta: pedido até quinta, entrega no sábado</p>
+        <h1 id="hero-h">Canecas com nome, foto ou frase</h1>
+        <p class="hero__lead">Mande a ideia pelo WhatsApp e aprove a arte antes da impressão. A caneca branca sai por R$ 35.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/559281621225?text=Ol%C3%A1%2C%20quero%20pedir%20uma%20caneca%20personalizada.">Pedir pelo WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#modelos">Ver modelos e preços</a>
         </div>
       </div>
-    </section>
-
-    <!-- Produtos -->
-    <section class="section" id="produtos">
-      <div class="container">
-        <h2 class="section-title">Escolha a sua</h2>
-        <p class="section-sub">Todas são personalizadas com o que você quiser: nome, foto, frase ou desenho.</p>
-
-        <div class="products">
-          <!-- Caneca branca -->
-          <article class="card">
-            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
-              <div class="track" tabindex="0">
-                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 9: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca">
-<defs>
-<linearGradient id="mwb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
-<linearGradient id="mwi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8D3CE"/><stop offset="1" stop-color="#FAF8F6"/></linearGradient>
-<linearGradient id="mwh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E2DE"/><stop offset="1" stop-color="#BDB7B1"/></linearGradient>
-<radialGradient id="mws"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="100" cy="160" rx="78" ry="12" fill="url(#mws)"/>
-<path d="M146 62 C190 58 192 132 146 128" fill="none" stroke="url(#mwh)" stroke-width="15" stroke-linecap="round"/>
-<path d="M40 38 L40 148 A52 12 0 0 0 144 148 L144 38 Z" fill="url(#mwb)"/>
-<ellipse cx="92" cy="38" rx="52" ry="12" fill="#FFFFFF"/>
-<ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mwi)"/>
-<rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.65"/>
-</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 9"><img src="img/dioneia.webp" alt="Caneca branca com inicial floral e o nome Dioneia" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 9"><img src="img/caricatura-king.webp" alt="Caneca branca com caricatura de rei roqueiro" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 de 9"><img src="img/nome-eliane.webp" alt="Caneca branca floral com o nome Eliane" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 de 9"><img src="img/namorados.webp" alt="Caneca branca com foto do casal e calendário" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="6 de 9"><img src="img/aniversario.webp" alt="Caneca branca de feliz aniversário com foto" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="7 de 9"><img src="img/professora.webp" alt="Caneca branca para professora com foto" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="8 de 9"><img src="img/aparecida.webp" alt="Caneca branca de Nossa Senhora Aparecida" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="9 de 9"><img src="img/letras-natal.webp" alt="Canecas brancas de Natal com iniciais e nomes" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
-              </div>
-              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 3"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 4"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 5"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 6"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 7"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 8"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 9"></button></div>
-            </div>
-            <div class="card-body">
-              <h3>Caneca branca</h3>
-              <p>A clássica. Fundo branco que valoriza qualquer arte.</p>
-              <div class="price">R$ 35<small>,00</small></div>
-              <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20a%20Caneca%20branca%20(R%24%2035)." target="_blank" rel="noopener">Quero esta</a>
-            </div>
-          </article>
-
-          <!-- Caneca com alça e interior colorida -->
-          <article class="card">
-            <div class="card-art">
-              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca branca com alça e interior roxos">
-<defs>
-<linearGradient id="mcb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
-<linearGradient id="mci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B2E8C"/><stop offset="1" stop-color="#8E5BC4"/></linearGradient>
-<linearGradient id="mch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E5BC4"/><stop offset="1" stop-color="#5B2E8C"/></linearGradient>
-<radialGradient id="mcs"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="100" cy="160" rx="78" ry="12" fill="url(#mcs)"/>
-<path d="M146 62 C190 58 192 132 146 128" fill="none" stroke="url(#mch)" stroke-width="15" stroke-linecap="round"/>
-<path d="M40 38 L40 148 A52 12 0 0 0 144 148 L144 38 Z" fill="url(#mcb)"/>
-<ellipse cx="92" cy="38" rx="52" ry="12" fill="#FFFFFF"/>
-<ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mci)"/>
-<rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.65"/>
-</svg>
-            </div>
-            <div class="card-body">
-              <h3>Caneca com alça e interior colorida</h3>
-              <p>Branca por fora, com alça e parte de dentro roxas.</p>
-              <div class="price">R$ 40<small>,00</small></div>
-              <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20a%20Caneca%20com%20al%C3%A7a%20e%20interior%20colorida%20(R%24%2040)." target="_blank" rel="noopener">Quero esta</a>
-            </div>
-          </article>
-
-          <!-- Caneca preta -->
-          <article class="card">
-            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
-              <div class="track" tabindex="0">
-                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 2: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Caneca preta">
-<defs>
-<linearGradient id="mbb" x1="0" x2="1"><stop offset="0" stop-color="#0E0C0B"/><stop offset=".22" stop-color="#3A3532"/><stop offset=".55" stop-color="#1E1B19"/><stop offset="1" stop-color="#080707"/></linearGradient>
-<linearGradient id="mbi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050404"/><stop offset="1" stop-color="#2A2624"/></linearGradient>
-<linearGradient id="mbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3532"/><stop offset="1" stop-color="#0A0908"/></linearGradient>
-<radialGradient id="mbs"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="100" cy="160" rx="78" ry="12" fill="url(#mbs)"/>
-<path d="M146 62 C190 58 192 132 146 128" fill="none" stroke="url(#mbh)" stroke-width="15" stroke-linecap="round"/>
-<path d="M40 38 L40 148 A52 12 0 0 0 144 148 L144 38 Z" fill="url(#mbb)"/>
-<ellipse cx="92" cy="38" rx="52" ry="12" fill="#3A3532"/>
-<ellipse cx="92" cy="39" rx="47.5" ry="9.5" fill="url(#mbi)"/>
-<rect x="54" y="50" width="7" height="92" rx="3.5" fill="#fff" opacity="0.18"/>
-</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 2"><img src="img/astronauta.webp" alt="Caneca preta com astronauta entre planetas" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
-              </div>
-              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button></div>
-            </div>
-            <div class="card-body">
-              <h3>Caneca preta</h3>
-              <p>Elegante e marcante, para quem gosta de um visual diferente.</p>
-              <div class="price">R$ 45<small>,00</small></div>
-              <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20a%20Caneca%20preta%20(R%24%2045)." target="_blank" rel="noopener">Quero esta</a>
-            </div>
-          </article>
-
-          <!-- Xícara -->
-          <article class="card">
-            <div class="card-art carousel" aria-roledescription="carrossel" aria-label="Modelo e canecas já feitas">
-              <div class="track" tabindex="0">
-                <div class="slide slide-model" role="group" aria-roledescription="slide" aria-label="1 de 2: modelo">              <svg viewBox="0 0 200 180" role="img" aria-label="Xícara com pires">
-<defs>
-<linearGradient id="cpb" x1="0" x2="1"><stop offset="0" stop-color="#C9C4BF"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEEB"/><stop offset="1" stop-color="#B9B3AD"/></linearGradient>
-<linearGradient id="cpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8D3CE"/><stop offset="1" stop-color="#FAF8F6"/></linearGradient>
-<linearGradient id="cpp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFC9C3"/></linearGradient>
-<radialGradient id="cps"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="96" cy="152" rx="88" ry="14" fill="url(#cps)"/>
-<ellipse cx="94" cy="140" rx="80" ry="17" fill="url(#cpp)"/>
-<ellipse cx="94" cy="138" rx="50" ry="9" fill="#E4DFDA"/>
-<path d="M138 82 C168 80 168 120 132 118" fill="none" stroke="#DCD7D2" stroke-width="10" stroke-linecap="round"/>
-<path d="M44 66 C46 112 62 136 94 136 C126 136 142 112 144 66 Z" fill="url(#cpb)"/>
-<ellipse cx="94" cy="66" rx="50" ry="11" fill="#FFFFFF"/>
-<ellipse cx="94" cy="67" rx="45.5" ry="8.5" fill="url(#cpi)"/>
-<path d="M58 78 C60 104 66 118 74 126" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-</svg></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 2"><img src="img/professora-xicara.webp" alt="Xícara com frase para professora" loading="lazy" width="1000" height="1100"><span class="slide-tag">Já feita por nós</span></div>
-              </div>
-              <button class="car-nav prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="car-nav next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <div class="dots"><button class="dot-btn is-on" type="button" aria-label="Ir para a foto 1"></button><button class="dot-btn" type="button" aria-label="Ir para a foto 2"></button></div>
-            </div>
-            <div class="card-body">
-              <h3>Xícara</h3>
-              <p>Menor e charmosa, ideal para o cafezinho.</p>
-              <div class="price">R$ 35<small>,00</small></div>
-              <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20a%20X%C3%ADcara%20(R%24%2035)." target="_blank" rel="noopener">Quero esta</a>
-            </div>
-          </article>
+      <div class="hero__media span-6 start-7">
+        <img src="img/dioneia.webp" alt="Caneca branca rosa com a inicial D cercada de flores e o nome Dioneia" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="client" data-subject="caneca personalizada de cliente">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Pronta entrega</span><span>3 modelos</span></div>
+          <div class="ly-float__title">Caneca branca, roxa e xícara</div>
         </div>
       </div>
-    </section>
+    </div></div>
+  </section>
 
-    <!-- Exemplos -->
-    <section class="section examples" id="exemplos">
-      <div class="container">
-        <p class="eyebrow center">Inspire-se</p>
-        <h2 class="section-title">Ideias que viram presente</h2>
-        <p class="section-sub">Alguns exemplos de canecas personalizadas. Escolha um estilo e a gente adapta com o seu nome, foto ou frase.</p>
-        <div class="chips" role="group" aria-label="Filtrar exemplos por categoria">
-          <button class="chip is-on" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="chip" type="button" data-filter="nome" aria-pressed="false">Nome e inicial</button>
-          <button class="chip" type="button" data-filter="datas" aria-pressed="false">Datas especiais</button>
-          <button class="chip" type="button" data-filter="professores" aria-pressed="false">Professores</button>
-          <button class="chip" type="button" data-filter="caricatura" aria-pressed="false">Caricatura</button>
-          <button class="chip" type="button" data-filter="tematicas" aria-pressed="false">Temáticas</button>
-          <button class="chip" type="button" data-filter="religiosa" aria-pressed="false">Religiosa</button>
+  <section class="section" id="modelos" aria-labelledby="modelos-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="modelos-h">Modelos e preços. <span class="muted">Todos com a sua arte.</span></h2>
         </div>
-        <div class="ex-grid">
-          <figure class="ex" data-cat="nome">
-            <button class="ex-photo" type="button" data-full="img/dioneia.webp" data-alt="Caneca branca rosa com a inicial D floral e o nome Dioneia" aria-label="Ampliar foto: Caneca branca rosa com a inicial D floral e o nome Dioneia">
-              <img src="img/dioneia.webp" alt="Caneca branca rosa com a inicial D floral e o nome Dioneia" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Nome</span>
-            </button>
-            <figcaption>
-              <p>Inicial floral com o nome, em fundo rosa. <span class="ex-model">Caneca branca</span></p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Nome%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="nome">
-            <button class="ex-photo" type="button" data-full="img/nome-eliane.webp" data-alt="Caneca floral com nome e inicial" aria-label="Ampliar foto: Caneca floral com nome e inicial">
-              <img src="img/nome-eliane.webp" alt="Caneca floral com nome e inicial" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Nome</span>
-            </button>
-            <figcaption>
-              <p>Nome com inicial em aquarela e flores delicadas. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Nome%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="datas">
-            <button class="ex-photo" type="button" data-full="img/aniversario.webp" data-alt="Foto e mensagem de feliz aniversário" aria-label="Ampliar foto: Foto e mensagem de feliz aniversário">
-              <img src="img/aniversario.webp" alt="Foto e mensagem de feliz aniversário" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Aniversário</span>
-            </button>
-            <figcaption>
-              <p>Para a amiga, com foto e recado especial. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Anivers%C3%A1rio%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="datas">
-            <button class="ex-photo" type="button" data-full="img/namorados.webp" data-alt="Foto do casal e calendário da data especial" aria-label="Ampliar foto: Foto do casal e calendário da data especial">
-              <img src="img/namorados.webp" alt="Foto do casal e calendário da data especial" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Namorados</span>
-            </button>
-            <figcaption>
-              <p>A foto do casal e o calendário com a data marcada. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Namorados%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="datas">
-            <button class="ex-photo" type="button" data-full="img/letras-natal.webp" data-alt="Canecas com iniciais e nomes para o Natal" aria-label="Ampliar foto: Canecas com iniciais e nomes para o Natal">
-              <img src="img/letras-natal.webp" alt="Canecas com iniciais e nomes para o Natal" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Natal</span>
-            </button>
-            <figcaption>
-              <p>Iniciais e nomes para lembrancinhas em quantidade. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Natal%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="professores">
-            <button class="ex-photo" type="button" data-full="img/professora-xicara.webp" data-alt="Xícara com a frase ser professora é muito mais que ensinar" aria-label="Ampliar foto: Xícara com a frase ser professora é muito mais que ensinar">
-              <img src="img/professora-xicara.webp" alt="Xícara com a frase ser professora é muito mais que ensinar" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Professores</span>
-            </button>
-            <figcaption>
-              <p>Frase carinhosa para a professora, na xícara. <span class="ex-model">Xícara</span></p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Professores%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="professores">
-            <button class="ex-photo" type="button" data-full="img/professora.webp" data-alt="Caneca para professora com foto e mensagem" aria-label="Ampliar foto: Caneca para professora com foto e mensagem">
-              <img src="img/professora.webp" alt="Caneca para professora com foto e mensagem" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Professores</span>
-            </button>
-            <figcaption>
-              <p>Homenagem com foto e mensagem para a melhor prof. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Professores%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="caricatura">
-            <button class="ex-photo" type="button" data-full="img/caricatura-king.webp" data-alt="Caneca com caricatura de cliente como rei com guitarra" aria-label="Ampliar foto: Caneca com caricatura de cliente como rei com guitarra">
-              <img src="img/caricatura-king.webp" alt="Caneca com caricatura de cliente como rei com guitarra" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Caricatura</span>
-            </button>
-            <figcaption>
-              <p>O cliente virou rei roqueiro: caricatura a partir da foto. <span class="ex-model">Caneca branca</span></p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Caricatura%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="tematicas">
-            <button class="ex-photo" type="button" data-full="img/astronauta.webp" data-alt="Caneca preta com astronauta meditando entre planetas" aria-label="Ampliar foto: Caneca preta com astronauta meditando entre planetas">
-              <img src="img/astronauta.webp" alt="Caneca preta com astronauta meditando entre planetas" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Temática</span>
-            </button>
-            <figcaption>
-              <p>Astronauta meditando entre os planetas. <span class="ex-model">Caneca preta</span></p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Tem%C3%A1tica%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-          <figure class="ex" data-cat="religiosa">
-            <button class="ex-photo" type="button" data-full="img/aparecida.webp" data-alt="Caneca de Nossa Senhora Aparecida em aquarela azul" aria-label="Ampliar foto: Caneca de Nossa Senhora Aparecida em aquarela azul">
-              <img src="img/aparecida.webp" alt="Caneca de Nossa Senhora Aparecida em aquarela azul" loading="lazy" width="1000" height="1100">
-              <span class="ex-tag">Religiosa</span>
-            </button>
-            <figcaption>
-              <p>Nossa Senhora Aparecida em aquarela azul. </p>
-              <a href="https://wa.me/559281621225?text=Ol%C3%A1%21%20Vi%20o%20exemplo%20%22Religiosa%22%20no%20site%20e%20quero%20uma%20caneca%20assim." target="_blank" rel="noopener">Quero uma assim →</a>
-            </figcaption>
-          </figure>
-        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Caneca branca<small>A clássica, com a arte em volta. Pronta entrega.</small></span><span class="rows__value">R$ 35</span></li>
+          <li><span class="rows__name">Caneca com alça e interior roxo<small>Branca por fora, alça e parte de dentro roxas. Pronta entrega.</small></span><span class="rows__value">R$ 40</span></li>
+          <li><span class="rows__name">Caneca preta<small>Sob encomenda: pedida até quinta à noite, chega no sábado.</small></span><span class="rows__value">R$ 45</span></li>
+          <li><span class="rows__name">Xícara<small>Menor, para o cafezinho. Pronta entrega.</small></span><span class="rows__value">R$ 35</span></li>
+        </ul>
       </div>
-    </section>
+      <div class="span-6 start-7">
+        <div class="models__photo"><img src="img/caricatura-king.webp" alt="Caneca branca com a caricatura de um cliente como rei, sentado num trono com uma guitarra" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+      </div>
+    </div>
+  </section>
 
-    <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
-      <button class="lightbox-close" type="button" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <img id="lightbox-img" src="" alt="">
-    </dialog>
+  <section class="section ground-inverse" id="trabalhos" aria-labelledby="trabalhos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="trabalhos-h">Trabalhos entregues</h2>
+        <p>Inicial com nome, foto do casal com a data e um astronauta na caneca preta, cada uma do jeito que o cliente pediu.</p>
+      </div>
+      <div class="grid">
+        <div class="frame frame--photo frame--square span-4"><img class="frame__img" src="img/nome-eliane.webp" alt="Caneca branca com o nome Eliane e a inicial E em aquarela lilás com flores" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+        <div class="frame frame--photo frame--square span-4"><img class="frame__img" src="img/namorados.webp" alt="Duas canecas brancas, uma com a foto de um casal e outra com o calendário de janeiro de 2026 e um coração no dia 21" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+        <div class="frame frame--photo frame--square span-4"><img class="frame__img" src="img/astronauta.webp" alt="Caneca preta com um astronauta meditando entre planetas coloridos" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Como funciona -->
-    <section class="section steps-section" id="como-funciona">
-      <div class="container">
-        <h2 class="section-title">Como funciona</h2>
-        <p class="section-sub">Simples, rápido e do seu jeito.</p>
-        <ol class="steps">
-          <li>
-            <h3>Escolha o modelo</h3>
-            <p>Branca, colorida por dentro, preta ou xícara.</p>
+  <section class="section" id="como-funciona" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="como-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="como-h">Como funciona o pedido</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Escolha o modelo e mande a ideia</h3>
+            <p>Pelo WhatsApp, diga qual caneca quer e mande o nome, a foto ou a frase que vai nela.</p>
+            <figure class="mo-pc__visual"><img src="img/professora-xicara.webp" alt="Xícara com a frase Ser professora é muito mais que ensinar, é despertar sonhos" width="1000" height="1250"></figure>
           </li>
-          <li>
-            <h3>Envie sua ideia</h3>
-            <p>Mande pelo WhatsApp o nome, a foto ou a frase que quer na caneca.</p>
+          <li class="mo-pc__step">
+            <h3>Aprove a arte antes da impressão</h3>
+            <p>Montamos a arte e mandamos para você ver. A caneca só é impressa depois do seu ok.</p>
+            <figure class="mo-pc__visual"><img src="img/aniversario.webp" alt="Duas canecas de aniversário, uma com a foto da amiga e outra com Feliz Aniversário" width="1092" height="1180"></figure>
           </li>
-          <li>
-            <h3>Aprove a arte</h3>
-            <p>Mostramos como vai ficar antes de produzir.</p>
-          </li>
-          <li>
-            <h3>Receba a sua</h3>
-            <p>Combinamos a entrega ou a retirada.</p>
+          <li class="mo-pc__step">
+            <h3>Receba a caneca pronta</h3>
+            <p>Branca, roxa e xícara saem da pronta entrega. A preta, pedida até quinta à noite, chega no sábado.</p>
+            <figure class="mo-pc__visual"><img src="img/letras-natal.webp" alt="Pilha de canecas de Natal, cada uma com uma inicial e um nome" width="1092" height="1180"></figure>
           </li>
         </ol>
       </div>
-    </section>
-
-    <!-- Chamada final -->
-    <section class="section cta" id="pedido">
-      <div class="container">
-        <h2>Bora criar a sua caneca?</h2>
-        <p>Chama a gente no WhatsApp e conta a sua ideia.</p>
-        <a class="btn btn-primary" href="https://wa.me/559281621225?text=Ol%C3%A1!%20Quero%20fazer%20uma%20caneca%20personalizada." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- Rodapé -->
-  <footer class="footer">
-    <div class="container">
-      <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="176.0 92.5 248.0 185.6" aria-hidden="true" focusable="false"><path d="M237.63 191.62Q233.36 191.62 229.26 190.48Q225.15 189.33 221.72 187.30Q218.28 185.28 215.79 182.36L223.90 174.15Q226.50 177.06 229.93 178.52Q233.36 179.97 237.52 179.97Q240.85 179.97 242.57 179.04Q244.28 178.10 244.28 176.23Q244.28 174.15 242.46 173.00Q240.64 171.86 237.73 171.08Q234.82 170.30 231.65 169.31Q228.48 168.32 225.56 166.71Q222.65 165.10 220.83 162.24Q219.01 159.38 219.01 154.80Q219.01 150.02 221.35 146.48Q223.69 142.95 228.06 140.97Q232.43 139.00 238.36 139.00Q244.60 139.00 249.64 141.18Q254.68 143.36 258.01 147.73L249.8 155.95Q247.51 153.14 244.65 151.89Q241.79 150.64 238.46 150.64Q235.44 150.64 233.83 151.58Q232.22 152.52 232.22 154.18Q232.22 156.05 234.04 157.09Q235.86 158.13 238.77 158.91Q241.68 159.69 244.86 160.68Q248.03 161.67 250.89 163.44Q253.75 165.20 255.57 168.12Q257.39 171.03 257.39 175.60Q257.39 182.99 252.08 187.30Q246.78 191.62 237.63 191.62Z" fill="#F4EFE9"/><g transform="translate(264.51,144.00)" fill="none"><path d="M18 -4 c-5 -6 5 -10 0 -17" stroke="#C8553D" stroke-width="4.5" stroke-linecap="round"/><path d="M31 -4 c-5 -6 5 -10 0 -17" stroke="#C8553D" stroke-width="4.5" stroke-linecap="round"/><path d="M7 6 V36 a17 17 0 0 0 34 0 V6" stroke="#F4EFE9" stroke-width="11"/><path d="M46 16 h5 a10 10 0 0 1 0 20 h-5" stroke="#F4EFE9" stroke-width="7"/></g><path d="M354.55 191.52Q347.68 191.52 342.17 188.08Q336.66 184.65 333.54 178.72Q330.42 172.8 330.42 165.41Q330.42 157.92 333.54 152.0Q336.66 146.07 342.17 142.64Q347.68 139.20 354.55 139.20Q359.96 139.20 364.22 141.39Q367.03 142.84 369.11 145.03V140.24H382.63V190.48H369.11V185.59Q367.03 187.77 364.22 189.23Q359.96 191.52 354.55 191.52ZM357.04 178.93Q362.76 178.93 366.30 175.14Q369.84 171.34 369.84 165.31Q369.84 161.36 368.22 158.29Q366.61 155.22 363.75 153.50Q360.89 151.79 357.04 151.79Q353.30 151.79 350.44 153.50Q347.58 155.22 345.97 158.29Q344.36 161.36 344.36 165.31Q344.36 169.36 345.97 172.43Q347.58 175.50 350.44 177.22Q353.30 178.93 357.04 178.93Z" fill="#F4EFE9"/><path d="M215.89 250.4Q213.64 250.4 211.72 249.57Q209.8 248.75 208.37 247.28Q206.95 245.81 206.17 243.86Q205.39 241.91 205.39 239.69Q205.39 237.44 206.17 235.49Q206.95 233.54 208.37 232.08Q209.8 230.63 211.70 229.80Q213.61 228.98 215.86 228.98Q218.32 228.98 220.18 229.82Q222.04 230.66 223.48 232.1L221.53 234.04Q220.54 232.94 219.11 232.31Q217.69 231.68 215.86 231.68Q214.21 231.68 212.83 232.26Q211.45 232.85 210.43 233.93Q209.41 235.01 208.85 236.48Q208.3 237.95 208.3 239.69Q208.3 241.43 208.85 242.9Q209.41 244.37 210.43 245.45Q211.45 246.53 212.83 247.11Q214.21 247.7 215.86 247.7Q217.81 247.7 219.25 247.05Q220.69 246.41 221.68 245.29L223.63 247.22Q222.19 248.72 220.25 249.56Q218.32 250.4 215.89 250.4Z" fill="#F4EFE9"/><path d="M239.55 250.1 248.07 229.28H250.11L258.6 250.1H255.54L253.68 245.39H244.44L242.55 250.1ZM252.69 242.93 249.06 233.81 245.43 242.93Z" fill="#F4EFE9"/><path d="M275.96 250.1V229.28H277.94L289.52 244.67V229.28H292.34V250.1H290.36L278.78 234.62V250.1Z" fill="#F4EFE9"/><path d="M311.26 250.1V229.28H324.97V231.85H314.08V238.22H324.13V240.68H314.08V247.51H325.12V250.1Z" fill="#F4EFE9"/><path d="M352.41 250.4Q350.16 250.4 348.24 249.57Q346.32 248.75 344.89 247.28Q343.47 245.81 342.69 243.86Q341.91 241.91 341.91 239.69Q341.91 237.44 342.69 235.49Q343.47 233.54 344.89 232.08Q346.32 230.63 348.22 229.80Q350.13 228.98 352.38 228.98Q354.84 228.98 356.7 229.82Q358.56 230.66 360.0 232.1L358.05 234.04Q357.06 232.94 355.63 232.31Q354.21 231.68 352.38 231.68Q350.73 231.68 349.35 232.26Q347.97 232.85 346.95 233.93Q345.93 235.01 345.37 236.48Q344.82 237.95 344.82 239.69Q344.82 241.43 345.37 242.9Q345.93 244.37 346.95 245.45Q347.97 246.53 349.35 247.11Q350.73 247.7 352.38 247.7Q354.33 247.7 355.77 247.05Q357.21 246.41 358.2 245.29L360.15 247.22Q358.71 248.72 356.77 249.56Q354.84 250.4 352.41 250.4Z" fill="#F4EFE9"/><path d="M376.07 250.1 384.59 229.28H386.63L395.12 250.1H392.06L390.2 245.39H380.96L379.07 250.1ZM389.21 242.93 385.58 233.81 381.95 242.93Z" fill="#F4EFE9"/></svg></span>
-      <p>© 2026 Sua Caneca · Canecas personalizadas</p>
+      <div class="mo-pc__visuals frame"></div>
     </div>
-  </footer>
+  </section>
 
+  <section class="section" id="duvidas" aria-labelledby="duvidas-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="duvidas-h">Dúvidas</h2>
+          <p>O que mais perguntam antes de encomendar uma caneca.</p>
+        </div>
+        <div class="faq__photo"><img src="img/aparecida.webp" alt="Caneca branca com Nossa Senhora Aparecida em aquarela azul, ao lado de uma imagem da santa" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Quais modelos têm pronta entrega?</h3><p>A caneca branca, a caneca com alça e interior roxo e a xícara.</p></div>
+        <div class="faq__item"><h3>Quando chega a caneca preta?</h3><p>Ela é feita sob encomenda: pedidos até quinta-feira à noite são entregues no sábado.</p></div>
+        <div class="faq__item"><h3>O que posso colocar na caneca?</h3><p>Nome, inicial, foto, frase ou um tema, como Natal, aniversário ou uma homenagem para professora.</p></div>
+        <div class="faq__item"><h3>Vejo a arte antes de imprimir?</h3><p>Sim. Mandamos a arte pelo WhatsApp e a caneca só é impressa depois que você aprova.</p></div>
+        <div class="faq__item"><h3>Como recebo a caneca?</h3><p>Combinamos pelo WhatsApp se você prefere entrega ou retirada.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <script>
-    // Ampliar fotos dos exemplos
-    const box = document.getElementById('lightbox');
-    const boxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.ex-photo').forEach(btn => {
-      btn.addEventListener('click', () => {
-        boxImg.src = btn.dataset.full;
-        boxImg.alt = btn.dataset.alt;
-        box.showModal();
-      });
-    });
-    box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
-    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Peça a sua caneca pelo WhatsApp</h2><p class="t-lead">Caneca branca por R$ 35, com a arte aprovada por você antes da impressão.</p></div>
+        <a class="btn btn--primary" href="https://wa.me/559281621225?text=Ol%C3%A1%2C%20quero%20pedir%20uma%20caneca%20personalizada.">Pedir pelo WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="img/professora.webp" alt="Duas canecas para professora, uma com a foto dela e outra com uma mensagem de agradecimento" loading="lazy" data-source="client" data-subject="caneca personalizada de cliente"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><img src="img/logo-claro.svg" alt="Sua Caneca" width="86" height="64"></a>
+          <p class="footer__lede">Canecas e xícaras personalizadas, pedidas pelo WhatsApp (92) 8162-1225.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Modelos</h3><ul><li><a href="#modelos">Preços</a></li><li><a href="#trabalhos">Trabalhos</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Pedido</h3><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Sua Caneca</span>
+      </div>
+    </div>
+  </div>
+</footer>
 
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="https://wa.me/559281621225?text=Ol%C3%A1%2C%20quero%20pedir%20uma%20caneca%20personalizada.">Pedir pelo WhatsApp</a>
+</nav>
 
-    // Carrosséis dos modelos
-    document.querySelectorAll('.carousel').forEach(c => {
-      const track = c.querySelector('.track');
-      const dots = [...c.querySelectorAll('.dot-btn')];
-      const n = dots.length;
-      const idx = () => Math.round(track.scrollLeft / track.clientWidth);
-      const go = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
-      c.querySelector('.prev').addEventListener('click', () => go(idx() - 1));
-      c.querySelector('.next').addEventListener('click', () => go(idx() + 1));
-      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-      track.addEventListener('scroll', () => {
-        const i = idx();
-        dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
-      }, { passive: true });
-      track.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
-      });
-      // passa sozinho a cada 3,5 s; pausa quando a pessoa interage
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let paused = false;
-        ['pointerenter', 'touchstart', 'focusin'].forEach(ev => c.addEventListener(ev, () => paused = true, { passive: true }));
-        ['pointerleave', 'focusout'].forEach(ev => c.addEventListener(ev, () => paused = false));
-        setInterval(() => { if (!paused && !document.hidden) go(idx() + 1); }, 3500);
-      }
-    });
-
-    // Filtro de categorias dos exemplos
-    const chips = document.querySelectorAll('.chip');
-    chips.forEach(chip => chip.addEventListener('click', () => {
-      const f = chip.dataset.filter;
-      chips.forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
-      document.querySelectorAll('.ex').forEach(ex => { ex.hidden = f !== 'todos' && ex.dataset.cat !== f; });
-    }));
-  </script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

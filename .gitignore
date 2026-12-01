@@ -1,0 +1,10 @@
+# verificações locais da skill
+.taste-skill/
+shots/
+# partes do kit que esta página não usa
+assets/photos/
+assets/objects/
+assets/scenes/
+assets/icons/
+assets/layout/img/
+assets/moments/_demo/
